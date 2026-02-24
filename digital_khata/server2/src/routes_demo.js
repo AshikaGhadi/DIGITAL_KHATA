@@ -1,0 +1,20 @@
+const express = require('express');
+const app = express();
+app.use(express.json());
+// 1. DUMMY DATА
+const customers = [
+{ id: 1, name: 'Suresh' },
+{ id: 2, name: 'Mahesh' }
+];
+
+app.get('/customers', (req, res) => {
+res.json(customers);
+});
+
+app.get('/customers/:id', (req, res) => {
+const id = req.params.id;
+res.send(`Loking for ID ${id}`);
+});
+app.listen(3001, ()=>{
+    console.log("Server started on port 3001")
+});
